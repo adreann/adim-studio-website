@@ -75,8 +75,8 @@ export class ShelfEngine {
     const H = this.o.probe.getBoundingClientRect().height || 400;
     this.H = H;
     // Spine and cover widths as a share of the case height (thicker, wider cases).
-    this.ws = H * 0.23;
-    this.d = H * 0.62;
+    this.ws = H * 0.32;
+    this.d = H * 0.72;
     this.gap = H * 0.03;
     this.W = this.o.stage.getBoundingClientRect().width;
     const r = this.o.stage.getBoundingClientRect();
