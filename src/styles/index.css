@@ -289,12 +289,12 @@ html.reduce-motion *::after {
 
 /* ---------- Project shelf (CSS 3D) ---------- */
 .shelf {
-  --H: min(46vh, 31vw);
+  --H: min(62vh, 40vw);
 }
 
 @media (max-width: 767px) {
   .shelf {
-    --H: min(60vw, 40svh);
+    --H: min(84vw, 52svh);
   }
 }
 
