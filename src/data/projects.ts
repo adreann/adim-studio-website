@@ -44,9 +44,6 @@ export interface Project {
   art: CoverArt;
 }
 
-const slot = (category: ProjectCategory) =>
-  `This is an open slot for a future ${category.toLowerCase().replace(/s$/, '')} project. The overview, design approach and outcome will be published here once a real project is complete.`;
-
 const img = (file: string) => `${import.meta.env.BASE_URL}projects/${file}`;
 
 export const projects: Project[] = [
@@ -109,7 +106,7 @@ export const projects: Project[] = [
     status: 'live',
     featured: true,
     art: { motif: 'orbit', tone: 'ink' },
-  }.
+  }
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
