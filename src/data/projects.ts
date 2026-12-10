@@ -44,7 +44,7 @@ export interface Project {
   art: CoverArt;
 }
 
-const img = (file: string) => `${import.meta.env.BASE_URL}projects/${file}`;
+const img = (file: string) => `${import.meta.env.BASE_URL}media/projects/${file}`;
 
 export const projects: Project[] = [
   {
