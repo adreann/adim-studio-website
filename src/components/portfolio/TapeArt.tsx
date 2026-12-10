@@ -14,6 +14,8 @@ const CODES: Record<Project['category'], string> = {
   'UI/UX Design': 'UX',
   'Campaign Websites': 'CW',
   Experiments: 'EX',
+  'Web Apps': 'WA',
+  'Portfolio Sites': 'PF',
 };
 
 export const categoryCode = (c: Project['category']) => CODES[c];
@@ -127,8 +129,9 @@ export function TapeSpine({ project }: { project: Project }) {
 /** Landscape plate for archive cards: same tone and motif as the case, set wide. */
 export function ProjectThumb({ project, className = '' }: { project: Project; className?: string }) {
   const t = TONES[project.art.tone];
-  if (project.cover)
-    return <img src={project.cover} alt="" loading="lazy" className={`h-full w-full object-cover ${className}`} />;
+  const wide = project.thumb ?? project.cover;
+  if (wide)
+    return <img src={wide} alt="" loading="lazy" className={`h-full w-full object-cover object-top ${className}`} />;
   return (
     <div
       className={`relative flex h-full w-full items-center justify-center overflow-hidden ${className}`}

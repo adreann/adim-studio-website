@@ -111,8 +111,8 @@ export default function Projects() {
         <header className="wrap relative z-10 grid gap-8 pb-12 pt-[calc(var(--nav-h)+4rem)] md:grid-cols-12 md:pt-[calc(var(--nav-h)+7rem)]">
           <SplitLines id="projects-title" as="h1" lines={['Project', 'archive']} className="display md:col-span-7" />
           <p className="max-w-[40ch] self-end text-muted md:col-span-4 md:col-start-9" data-reveal="rise">
-            Every project ADIM Studio publishes lives here. Right now these are open slots, shown with their own covers
-            so you can see the kinds of work the studio takes on. Real case studies replace them as projects launch.
+            Every project ADIM Studio publishes lives here: live sites and apps you can open today, plus a few open slots
+            that show the kinds of work the studio takes on.
           </p>
         </header>
 

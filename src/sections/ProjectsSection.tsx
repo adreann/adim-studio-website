@@ -69,8 +69,8 @@ export function ProjectsSection() {
         <SplitLines id="work-title" lines={['Selected', 'projects']} className="heading-xl md:col-span-6" />
         <div className="md:col-span-5 md:col-start-8" data-reveal="rise">
           <p className="max-w-[40ch] text-muted">
-            A shelf of work in progress. These are open slots for upcoming projects, each with its own cover, and they
-            will be replaced with real case studies as projects launch.
+            Live sites and apps, each on its own case. Pick one to see how it was made and open it. The plain covers are
+            open slots for upcoming projects.
           </p>
           <p className="label mt-4 text-ink/70">Drag, swipe sideways or use ← → to browse</p>
         </div>
