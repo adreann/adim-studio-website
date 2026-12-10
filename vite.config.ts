@@ -14,7 +14,11 @@ const spaFallback = (): Plugin => ({
   },
 });
 
+// GitHub Pages serves the site from /<repo>/; Vercel/Netlify and local dev serve it from /.
+const base = process.env.GITHUB_PAGES === 'true' ? '/adim-studio-website/' : '/';
+
 export default defineConfig({
+  base,
   plugins: [react(), tailwindcss(), spaFallback()],
   build: {
     target: 'es2022',

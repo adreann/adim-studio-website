@@ -27,6 +27,11 @@ const PAGE_NAMES: Record<string, string> = {
  */
 export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
+  // Router paths exclude the deploy base (e.g. /adim-studio-website on GitHub Pages), so compare
+  // against the router's location, not window.location.
+  const { pathname: currentPath } = useLocation();
+  const here = useRef(currentPath);
+  here.current = currentPath;
   const curtain = useRef<HTMLDivElement>(null);
   const label = useRef<HTMLSpanElement>(null);
   const busy = useRef(false);
@@ -34,8 +39,8 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const go = useCallback<Go>(
     (to) => {
       const el = curtain.current;
-      const target = new URL(to, window.location.origin);
-      const samePage = target.pathname === window.location.pathname;
+      const target = new URL(to, 'http://router.local');
+      const samePage = target.pathname === here.current;
 
       if (samePage) {
         navigate(to);
