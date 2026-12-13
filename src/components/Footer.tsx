@@ -53,7 +53,7 @@ export function Footer() {
           <ul className="space-y-2">
             <li>
               <a
-                href={whatsappLink(`Hi ${site.owner}, I'd like to talk about a website.`)}
+                href={whatsappLink(`Hi ${site.name}, I'd like to talk about a website.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-cobalt-soft"
@@ -91,6 +91,9 @@ export function Footer() {
           <span>
             © {year} {site.legalName}. All rights reserved.
           </span>
+          <TransitionLink to="/privacy" className="hover:text-bone" data-cursor="link">
+            Privacy notice
+          </TransitionLink>
           <MotionToggle className="text-ash hover:text-bone" />
           <button
             type="button"

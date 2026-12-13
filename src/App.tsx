@@ -11,6 +11,7 @@ const Services = lazy(() => import('./pages/Services'));
 const Studio = lazy(() => import('./pages/Studio'));
 const Projects = lazy(() => import('./pages/Projects'));
 const Contact = lazy(() => import('./pages/Contact'));
+const Privacy = lazy(() => import('./pages/Privacy'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 export function App() {
@@ -31,6 +32,7 @@ export function App() {
             <Route path="/studio" element={<Studio />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy" element={<Privacy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

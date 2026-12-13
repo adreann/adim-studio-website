@@ -7,7 +7,7 @@ import { useGsapContext } from '../hooks/useGsapContext';
 import { CTAButton } from '../components/CTAButton';
 import { MotionToggle } from '../components/MotionToggle';
 
-const HEADING = ['We build digital', 'experiences that move', 'businesses forward.'];
+const HEADING = ['Get your business', 'online properly.', 'Custom websites from RM399.'];
 /** Where each headline line drifts as the hero is scrolled away (vw). Opposite directions. */
 const DRIFT = [-16, 12, -9];
 
@@ -170,7 +170,10 @@ export function HeroSection() {
         <h1 id="hero-title" className="display max-w-[16ch] md:max-w-none">
           {HEADING.map((line, i) => (
             <span key={line} data-hero="mask" className="line-mask will-change-transform">
-              <span data-hero="line" className={`line-inner ${i === 1 ? 'md:pl-[1.1em]' : ''}`}>
+              <span
+                data-hero="line"
+                className={`line-inner ${i === 1 ? 'md:pl-[1.1em]' : ''} ${i === 2 ? 'text-[0.62em] leading-[1.15] text-cobalt-soft' : ''}`}
+              >
                 {line}
                 {i < HEADING.length - 1 ? ' ' : ''}
               </span>
@@ -180,7 +183,7 @@ export function HeroSection() {
 
         <div data-hero="lower" className="mt-8 grid gap-8 md:mt-12 md:grid-cols-12 md:items-end">
           <p data-hero="desc" className="lede max-w-[38ch] text-bone/85 md:col-span-5">
-            From thoughtful interfaces to custom-built websites, we turn ideas into meaningful digital experiences.
+            Websites, landing pages and interfaces for Malaysian small businesses, designed and built from scratch. No templates.
           </p>
           <div data-hero="cta" className="flex flex-wrap gap-3 md:col-span-7 md:justify-end">
             <CTAButton href="#work" onClick={scrollToWork} variant="solid-light" size="lg" icon="right">

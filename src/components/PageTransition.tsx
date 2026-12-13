@@ -19,6 +19,7 @@ const PAGE_NAMES: Record<string, string> = {
   '/services': 'Services',
   '/studio': 'Studio',
   '/contact': 'Contact',
+  '/privacy': 'Privacy',
 };
 
 /**

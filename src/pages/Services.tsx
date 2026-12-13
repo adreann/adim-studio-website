@@ -1,5 +1,5 @@
 import { prefersReducedMotion } from '../lib/gsap';
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { services, type Service } from '../data/services';
 import { projects } from '../data/projects';
@@ -11,6 +11,7 @@ import { LoopVideo } from '../components/LoopVideo';
 import { TransitionLink } from '../components/TransitionLink';
 import { CtaBand } from '../components/CtaBand';
 import { ProjectThumb } from '../components/portfolio/TapeArt';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 function ServiceBlock({ service }: { service: Service }) {
   const related = projects.filter((p) => p.category === service.category).slice(0, 2);
@@ -139,9 +140,7 @@ export default function Services() {
   const root = useRef<HTMLDivElement>(null);
   usePageReveal(root);
 
-  useEffect(() => {
-    document.title = 'Services — ADIM Studio';
-  }, []);
+  usePageMeta('/services');
 
   return (
     <div ref={root}>
@@ -155,7 +154,7 @@ export default function Services() {
           />
           <div className="flex flex-col justify-end gap-8 md:col-span-4">
             <p className="lede text-muted" data-reveal="rise">
-              Every project is designed and built from scratch by the same person, from the first conversation to the
+              Every project is designed and built from scratch in-house, from the first conversation to the
               day it goes live. Pick the service that fits, or tell us what you need.
             </p>
             <nav aria-label="Services on this page" data-reveal="rise">

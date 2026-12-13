@@ -1,11 +1,12 @@
-import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { AlertCircle, Check, Loader2 } from 'lucide-react';
 import { hasEmail, site, web3formsKey, whatsappLink } from '../config/site';
 import { PROJECT_TYPES, serviceBySlug, type ProjectType } from '../data/services';
 import { usePageReveal } from '../hooks/usePageReveal';
 import { SplitLines } from '../components/SplitLines';
 import { CTAButton } from '../components/CTAButton';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const BUDGETS = ['Below RM1,000', 'RM1,000 – RM3,000', 'RM3,000 – RM6,000', 'Above RM6,000', 'Not sure yet'] as const;
 
@@ -20,14 +21,18 @@ interface Fields {
 }
 type FieldName = Exclude<keyof Fields, 'botcheck'>;
 type Errors = Partial<Record<FieldName, string>>;
-type Status = 'idle' | 'sending' | 'sent' | 'error' | 'unconfigured';
+type Status = 'idle' | 'sending' | 'sent' | 'error' | 'handed';
+
+/** Without a Web3Forms key the form hands the enquiry to WhatsApp instead of posting it. */
+const viaWhatsApp = !web3formsKey;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function validate(f: Fields): Errors {
   const e: Errors = {};
   if (f.name.trim().length < 2) e.name = 'Please enter your name.';
-  if (!EMAIL_RE.test(f.email.trim())) e.email = 'Please enter a valid email address, like name@business.com.';
+  const email = f.email.trim();
+  if ((!viaWhatsApp || email) && !EMAIL_RE.test(email)) e.email = 'Please enter a valid email address, like name@business.com.';
   if (!f.projectType) e.projectType = 'Choose the type of project.';
   if (f.message.trim().length < 20) e.message = 'Tell us a little more: at least 20 characters.';
   if (f.message.length > 4000) e.message = 'Please keep the description under 4,000 characters.';
@@ -36,10 +41,10 @@ function validate(f: Fields): Errors {
 
 function enquiryText(f: Fields) {
   return [
-    `Hi ${site.owner}, I'd like to start a project.`,
+    `Hi ${site.name}, I'd like to start a project.`,
     '',
     `Name: ${f.name}`,
-    `Email: ${f.email}`,
+    f.email && `Email: ${f.email}`,
     f.company && `Business: ${f.company}`,
     `Project type: ${f.projectType}`,
     f.budget && `Budget: ${f.budget}`,
@@ -115,9 +120,7 @@ export default function Contact() {
   const [serverMessage, setServerMessage] = useState('');
   usePageReveal(root);
 
-  useEffect(() => {
-    document.title = 'Contact — ADIM Studio';
-  }, []);
+  usePageMeta('/contact');
 
   const id = (n: string) => `${uid}-${n}`;
   const set = (name: keyof Fields) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -146,8 +149,9 @@ export default function Contact() {
       return;
     }
     if (fields.botcheck) return; // honeypot filled: silently drop
-    if (!web3formsKey) {
-      setStatus('unconfigured');
+    if (viaWhatsApp) {
+      window.open(whatsappLink(enquiryText(fields)), '_blank', 'noopener,noreferrer');
+      setStatus('handed');
       return;
     }
 
@@ -181,6 +185,10 @@ export default function Contact() {
   };
 
   const reset = () => {
+    if (status === 'handed') {
+      setStatus('idle');
+      return;
+    }
     setFields({ name: '', email: '', company: '', projectType: '', budget: '', message: '', botcheck: false });
     setTouched({});
     setErrors({});
@@ -206,7 +214,7 @@ export default function Contact() {
               <ul className="hairline divide-y divide-rule border-y">
                 <li>
                   <a
-                    href={whatsappLink(`Hi ${site.owner}, I'd like to talk about a website.`)}
+                    href={whatsappLink(`Hi ${site.name}, I'd like to talk about a website.`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-baseline justify-between gap-4 py-3 hover:text-cobalt"
@@ -231,13 +239,31 @@ export default function Contact() {
               </ul>
             </div>
             <p className="text-[0.9375rem] text-muted">
-              Every enquiry is read by {site.owner} personally. You'll get a reply with questions or a rough plan, never
-              an automated sales sequence.
+              We read every enquiry ourselves and reply with questions or a rough plan, never an automated sales
+              sequence.
             </p>
           </aside>
 
           <div className="md:order-1 md:col-span-7" data-reveal="rise">
-            {status === 'sent' ? (
+            {status === 'handed' ? (
+              <div role="status" className="hairline flex flex-col items-start gap-6 border-t pt-8">
+                <span className="grid size-12 place-items-center bg-cobalt text-white">
+                  <Check aria-hidden="true" className="size-5" strokeWidth={2} />
+                </span>
+                <h2 className="heading-lg">Almost there.</h2>
+                <p className="max-w-[44ch] text-muted">
+                  WhatsApp has opened with your enquiry filled in. Press send there and it reaches us directly.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <CTAButton href={whatsappLink(enquiryText(fields))} variant="solid-dark" icon="up-right">
+                    WhatsApp didn't open? Try again
+                  </CTAButton>
+                  <CTAButton onClick={reset} variant="outline-dark" icon="none">
+                    Edit enquiry
+                  </CTAButton>
+                </div>
+              </div>
+            ) : status === 'sent' ? (
               <div role="status" className="hairline flex flex-col items-start gap-6 border-t pt-8">
                 <span className="grid size-12 place-items-center bg-cobalt text-white">
                   <Check aria-hidden="true" className="size-5" strokeWidth={2} />
@@ -257,7 +283,7 @@ export default function Contact() {
                   <Field id={id('name')} label="Name" required error={touched.name ? errors.name : undefined}>
                     <input id={id('name')} name="name" autoComplete="name" value={fields.name} onChange={set('name')} onBlur={blur('name')} className={inputCls} {...a11y('name')} />
                   </Field>
-                  <Field id={id('email')} label="Email" required error={touched.email ? errors.email : undefined}>
+                  <Field id={id('email')} label="Email" required={!viaWhatsApp} error={touched.email ? errors.email : undefined}>
                     <input id={id('email')} name="email" type="email" autoComplete="email" inputMode="email" value={fields.email} onChange={set('email')} onBlur={blur('email')} className={inputCls} {...a11y('email')} />
                   </Field>
                 </div>
@@ -328,11 +354,18 @@ export default function Contact() {
                         <Loader2 aria-hidden="true" className="size-4 animate-spin" /> Sending…
                       </span>
                     ) : (
-                      'Send Project Enquiry'
+                      viaWhatsApp ? 'Send via WhatsApp' : 'Send Project Enquiry'
                     )}
                   </CTAButton>
                   <p id={id('form-note')} className="text-[0.8125rem] text-muted">
-                    Fields marked * are required. Your details are only used to reply to this enquiry.
+                    {viaWhatsApp
+                      ? 'This opens WhatsApp with your enquiry filled in; nothing is sent until you press send there. '
+                      : 'Fields marked * are required. '}
+                    Your details are only used to reply to this enquiry. See the{' '}
+                    <Link to="/privacy" className="underline underline-offset-4 hover:text-cobalt">
+                      privacy notice
+                    </Link>
+                    .
                   </p>
 
                   {status === 'error' && (
@@ -345,19 +378,6 @@ export default function Contact() {
                     </div>
                   )}
 
-                  {status === 'unconfigured' && (
-                    <div role="alert" className="w-full border border-ink/30 bg-sheet p-5 text-[0.9375rem]">
-                      <p className="font-medium">Online sending isn't switched on yet.</p>
-                      <p className="mt-1 text-muted">
-                        Nothing has been sent. Your enquiry is ready to go on WhatsApp instead, with everything you typed.
-                      </p>
-                      <div className="mt-4">
-                        <CTAButton href={whatsappLink(enquiryText(fields))} variant="solid-dark" icon="up-right">
-                          Send on WhatsApp
-                        </CTAButton>
-                      </div>
-                    </div>
-                  )}
                 </div>
               </form>
             )}

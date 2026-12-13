@@ -121,7 +121,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
         </ul>
       </nav>
       <div data-menu-foot className="wrap flex flex-col gap-1 pb-8 text-[0.9375rem] text-ash">
-        <a href={whatsappLink(`Hi ${site.owner}, I'd like to talk about a website.`)} target="_blank" rel="noopener noreferrer" className="text-bone">
+        <a href={whatsappLink(`Hi ${site.name}, I'd like to talk about a website.`)} target="_blank" rel="noopener noreferrer" className="text-bone">
           WhatsApp {site.whatsappDisplay}
         </a>
         {hasEmail && (

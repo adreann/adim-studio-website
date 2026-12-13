@@ -183,8 +183,8 @@ export class RibbonScene {
     v.muted = true;
     v.loop = true;
     v.playsInline = true;
-    v.preload = 'auto';
-    v.src = src;
+    // No src yet: the files download only once the ribbon is about to be seen (see start()).
+    v.preload = 'none';
     const tex = new VideoTexture(v);
     tex.colorSpace = SRGBColorSpace;
     tex.minFilter = LinearFilter;
@@ -249,6 +249,12 @@ export class RibbonScene {
   start() {
     if (this.running) return;
     this.running = true; // videos start per card, once that card is in frame (see render)
+    this.videos.forEach((v, src) => {
+      if (!v.getAttribute('src')) {
+        v.preload = 'auto';
+        v.src = src;
+      }
+    });
     this.last = performance.now();
     const loop = (now: number) => {
       const dt = Math.min(0.05, (now - this.last) / 1000);

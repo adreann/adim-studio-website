@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { site } from '../config/site';
 import { usePageReveal } from '../hooks/usePageReveal';
 import { SplitLines } from '../components/SplitLines';
 import { CtaBand } from '../components/CtaBand';
 import { LoopVideo } from '../components/LoopVideo';
 import { loops } from '../data/media';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const PRINCIPLES = [
   {
@@ -45,7 +46,7 @@ const CAPABILITIES = [
 ];
 
 const DIFFERENT = [
-  { k: 'One person, start to finish', v: `You talk to ${site.owner}, the person who designs and builds your site. Nothing gets lost between a salesperson, a designer and a developer.` },
+  { k: 'No handoffs, start to finish', v: 'You talk directly to the designer who builds your site. Nothing gets lost between a salesperson, a designer and a developer.' },
   { k: 'Designed, then engineered', v: 'Design and code are done by the same hands, so what you approve is what ships, down to the motion and the details.' },
   { k: 'Phone first', v: 'Most of your customers will see the site on a phone. Layouts are designed for small screens first, not squeezed down at the end.' },
   { k: 'You own it', v: 'The code, the domain and the accounts are yours. Clear handover notes mean you can take it anywhere.' },
@@ -55,9 +56,7 @@ export default function Studio() {
   const root = useRef<HTMLDivElement>(null);
   usePageReveal(root);
 
-  useEffect(() => {
-    document.title = 'Studio — ADIM Studio';
-  }, []);
+  usePageMeta('/studio');
 
   return (
     <div ref={root}>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { PROJECT_CATEGORIES, projects, type Project, type ProjectCategory } from '../data/projects';
@@ -8,6 +8,7 @@ import { SplitLines } from '../components/SplitLines';
 import { CtaBand } from '../components/CtaBand';
 import { ProjectDetail } from '../components/portfolio/ProjectDetail';
 import { ProjectThumb } from '../components/portfolio/TapeArt';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 type Filter = 'All' | ProjectCategory;
 
@@ -98,9 +99,7 @@ export default function Projects() {
     };
   }, [filter]);
 
-  useEffect(() => {
-    document.title = 'Projects — ADIM Studio';
-  }, []);
+  usePageMeta('/projects');
 
   const onOpen = useCallback((project: Project, origin: HTMLElement | null) => setOpen({ project, origin }), []);
   const onClose = useCallback(() => setOpen(null), []);
@@ -121,7 +120,7 @@ export default function Projects() {
             aria-label="Filter projects by category"
             className="hairline sticky top-0 z-20 -mx-[var(--margin)] flex gap-2 overflow-x-auto border-y bg-paper px-[var(--margin)] py-3 [scrollbar-width:none] md:static md:mx-0 md:flex-wrap md:px-0"
           >
-            {(['All', ...PROJECT_CATEGORIES] as Filter[]).map((f) => {
+            {(['All', ...PROJECT_CATEGORIES.filter((c) => (counts[c] ?? 0) > 0 || c === filter)] as Filter[]).map((f) => {
               const active = f === filter;
               return (
                 <button
