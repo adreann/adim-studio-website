@@ -62,26 +62,23 @@ export function Footer() {
                 WhatsApp
               </a>
             </li>
-            <li>
-              {hasEmail ? (
+            {hasEmail && (
+              <li>
                 <a href={`mailto:${site.email}`} className="hover:text-cobalt-soft" data-cursor="link">
                   {site.email}
                 </a>
-              ) : (
-                <span className="text-ash">Email · coming soon</span>
-              )}
-            </li>
-            {site.socials.map((s) => (
-              <li key={s.label}>
-                {s.href ? (
+              </li>
+            )}
+            {/* Socials without a link stay hidden until they exist (fill them in src/config/site.ts). */}
+            {site.socials
+              .filter((s) => s.href)
+              .map((s) => (
+                <li key={s.label}>
                   <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-cobalt-soft" data-cursor="link">
                     {s.label}
                   </a>
-                ) : (
-                  <span className="text-ash">{s.label} · coming soon</span>
-                )}
-              </li>
-            ))}
+                </li>
+              ))}
           </ul>
         </div>
       </div>
