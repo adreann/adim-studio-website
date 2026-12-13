@@ -22,7 +22,7 @@ const PX = 'https://videos.pexels.com/video-files/';
  * Pexels clips: Pexels License (free commercial use, editing allowed, no attribution required).
  */
 const LOOP_SOURCES = {
-  // Site owner's own clip (UI/UX design work on a laptop); the original MP4 is the fallback.
+  // Site owner's own clip, cropped to the design on the upper monitor; the original MP4 is the fallback.
   uiux: `${BASE}media/UiUX-Design-Vid.mp4`,
   // https://www.pexels.com/video/close-up-of-programming-13522169/
   code: `${PX}13522169/13522169-sd_960_540_25fps.mp4`,
@@ -30,8 +30,8 @@ const LOOP_SOURCES = {
   landing: `${PX}4884242/4884242-sd_960_540_30fps.mp4`,
   // https://www.pexels.com/video/close-up-video-of-a-neon-sign-6529560/
   business: `${PX}6529560/6529560-sd_960_540_30fps.mp4`,
-  // https://www.pexels.com/video/electronic-billboard-at-night-5086609/
-  campaign: `${PX}5086609/5086609-sd_960_540_30fps.mp4`,
+  // https://www.pexels.com/video/close-up-of-mobile-device-with-text-notification-34786856/
+  campaign: `${PX}34786856/14748768_960_540_50fps.mp4`,
   // https://www.pexels.com/video/two-people-planning-a-project-6764597/
   project: `${PX}6764597/6764597-sd_540_960_30fps.mp4`,
   // https://www.pexels.com/video/futuristic-blue-geometric-network-animation-35008463/ (Studio page)
