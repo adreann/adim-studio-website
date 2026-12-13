@@ -23,7 +23,7 @@ const PX = 'https://videos.pexels.com/video-files/';
  */
 const LOOP_SOURCES = {
   // Site owner's own clip, cropped to the design on the upper monitor; the original MP4 is the fallback.
-  uiux: `${BASE}media/UiUX-Design-Vid.mp4`,
+  uiux: `${BASE}media/Video%20Project.mp4`,
   // https://www.pexels.com/video/close-up-of-programming-13522169/
   code: `${PX}13522169/13522169-sd_960_540_25fps.mp4`,
   // https://www.pexels.com/video/laptop-computer-on-white-surface-near-white-lampshade-4884242/
