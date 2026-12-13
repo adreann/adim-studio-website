@@ -1,17 +1,16 @@
 const BASE = import.meta.env.BASE_URL;
 
 /**
- * Hero background: "Serene sunlit underwater seascape" from Pexels
- * (https://www.pexels.com/video/serene-sunlit-underwater-seascape-40432354/).
- * Pexels License (https://www.pexels.com/license/): free for commercial use, editing allowed, no
- * attribution required. Self-hosted as optimised VP9 WebM loops (1s crossfade at the seam) made from
- * the 1080p original; the Pexels-hosted 960p MP4 is the fallback for browsers without VP9.
+ * Hero background: misty forest mountainside with drifting cloud, a free stock clip (Pexels,
+ * Pixabay or Coverr, chosen by the site owner). Self-hosted as optimised VP9 WebM loops (1s
+ * crossfade at the seam) made from the 1080p original, which is kept as the MP4 fallback for
+ * browsers without VP9.
  */
 export const heroVideo = {
-  desktop: `${BASE}media/hero-ocean-1280.webm`, // 1280×720, ~3.7 MB
-  mobile: `${BASE}media/hero-ocean-768.webm`, // 960×540, ~1.8 MB
-  fallbackMp4: 'https://videos.pexels.com/video-files/40432354/17276621_960_540_25fps.mp4',
-  poster: `${BASE}media/hero-ocean-poster.jpg`,
+  desktop: `${BASE}media/hero-cloud-1280.webm`, // 1280×720, ~4.0 MB
+  mobile: `${BASE}media/hero-cloud-768.webm`, // 960×540, ~1.8 MB
+  fallbackMp4: `${BASE}media/Cloud-Mountain-BG-Vid.mp4`, // 1920×1080 original, ~20.6 MB
+  poster: `${BASE}media/hero-cloud-poster.jpg`,
 } as const;
 
 const PX = 'https://videos.pexels.com/video-files/';
