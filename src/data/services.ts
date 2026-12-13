@@ -57,7 +57,7 @@ export const services: Service[] = [
     ],
     category: 'UI/UX Design',
     projectType: 'UI/UX Design',
-    loop: 'prism',
+    loop: 'uiux',
   },
   {
     slug: 'custom-website',
@@ -84,7 +84,7 @@ export const services: Service[] = [
     ],
     category: 'Business Websites',
     projectType: 'Custom Website',
-    loop: 'network',
+    loop: 'code',
   },
   {
     slug: 'landing-page',
@@ -111,7 +111,7 @@ export const services: Service[] = [
     ],
     category: 'Landing Pages',
     projectType: 'Landing Page',
-    loop: 'ring',
+    loop: 'landing',
     note: 'From RM399',
   },
   {
@@ -138,7 +138,7 @@ export const services: Service[] = [
     ],
     category: 'Business Websites',
     projectType: 'Business Website',
-    loop: 'silk',
+    loop: 'business',
   },
   {
     slug: 'campaign-pages',
@@ -165,7 +165,7 @@ export const services: Service[] = [
     ],
     category: 'Campaign Websites',
     projectType: 'Campaign Website',
-    loop: 'sparks',
+    loop: 'campaign',
   },
 ];
 

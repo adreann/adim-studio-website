@@ -16,24 +16,26 @@ export const heroVideo = {
 const PX = 'https://videos.pexels.com/video-files/';
 
 /**
- * Ribbon and service-card loops. All from Pexels (Pexels License: free commercial use, editing
- * allowed, no attribution required), self-hosted as ~1 MB, 960×540 VP9 WebM loops with a short
- * crossfade at the seam. Same-origin files also satisfy WebGL's CORS rule for video textures.
- * Browsers without VP9 get the original Pexels 960p MP4 (served with Access-Control-Allow-Origin: *).
+ * Ribbon and service-card loops, self-hosted as ~1 MB, 960×540 VP9 WebM loops with a short
+ * crossfade at the seam (portrait sources are centre-cropped). Same-origin files also satisfy
+ * WebGL's CORS rule for video textures. Browsers without VP9 get the MP4 listed here instead.
+ * Pexels clips: Pexels License (free commercial use, editing allowed, no attribution required).
  */
 const LOOP_SOURCES = {
-  // https://www.pexels.com/video/a-blue-diamond-in-the-dark-with-light-shining-through-it-19465586/
-  prism: `${PX}19465586/19465586-sd_960_540_24fps.mp4`,
-  // https://www.pexels.com/video/futuristic-blue-geometric-network-animation-35008463/
+  // Site owner's own clip (UI/UX design work on a laptop); the original MP4 is the fallback.
+  uiux: `${BASE}media/UiUX-Design-Vid.mp4`,
+  // https://www.pexels.com/video/close-up-of-programming-13522169/
+  code: `${PX}13522169/13522169-sd_960_540_25fps.mp4`,
+  // https://www.pexels.com/video/laptop-computer-on-white-surface-near-white-lampshade-4884242/
+  landing: `${PX}4884242/4884242-sd_960_540_30fps.mp4`,
+  // https://www.pexels.com/video/close-up-video-of-a-neon-sign-6529560/
+  business: `${PX}6529560/6529560-sd_960_540_30fps.mp4`,
+  // https://www.pexels.com/video/electronic-billboard-at-night-5086609/
+  campaign: `${PX}5086609/5086609-sd_960_540_30fps.mp4`,
+  // https://www.pexels.com/video/two-people-planning-a-project-6764597/
+  project: `${PX}6764597/6764597-sd_540_960_30fps.mp4`,
+  // https://www.pexels.com/video/futuristic-blue-geometric-network-animation-35008463/ (Studio page)
   network: `${PX}35008463/14830806_960_540_30fps.mp4`,
-  // https://www.pexels.com/video/futuristic-blue-light-circle-animation-33302325/
-  ring: `${PX}33302325/14184068_960_540_30fps.mp4`,
-  // https://www.pexels.com/video/close-up-video-of-a-blue-silk-cloth-7677240/
-  silk: `${PX}7677240/7677240-sd_960_540_25fps.mp4`,
-  // https://www.pexels.com/video/vibrant-fiber-optic-light-display-32333921/
-  sparks: `${PX}32333921/13793521_960_540_60fps.mp4`,
-  // https://www.pexels.com/video/vibrant-abstract-liquid-metal-ripple-animation-34160474/
-  liquid: `${PX}34160474/14482708_960_540_30fps.mp4`,
   // https://www.pexels.com/video/futuristic-glowing-blue-abstract-ocean-waves-34339183/
   waves: `${PX}34339183/14547710_960_540_30fps.mp4`,
   // https://www.pexels.com/video/abstract-white-wavy-particles-video-background-34645680/
@@ -59,12 +61,12 @@ export const loops = Object.fromEntries(
 export const ribbonOrder: LoopId[] = [
   'waves',
   'streams',
-  'prism', // 01 UI/UX Design
-  'network', // 02 Custom Website
-  'ring', // 03 Landing Page
-  'silk', // 04 Business Website
-  'sparks', // 05 Campaign Pages
-  'liquid', // 06 Your project
+  'uiux', // 01 UI/UX Design
+  'code', // 02 Custom Website
+  'landing', // 03 Landing Page
+  'business', // 04 Business Website
+  'campaign', // 05 Campaign Pages
+  'project', // 06 Your project
   'waves',
   'streams',
 ];
