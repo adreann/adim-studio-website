@@ -62,7 +62,7 @@ export default function Studio() {
     <div ref={root}>
       {/* 1. Introduction */}
       <section data-nav="dark" aria-labelledby="studio-title" className="paper-grain relative isolate bg-paper text-ink">
-        <div className="wrap relative z-10 pb-20 pt-[calc(var(--nav-h)+4rem)] md:pb-28 md:pt-[calc(var(--nav-h)+7rem)]">
+        <div className="wrap relative z-10 pb-20 pt-[calc(var(--nav-h)+var(--spacing)*16)] md:pb-28 md:pt-[calc(var(--nav-h)+var(--spacing)*28)]">
           <SplitLines
             id="studio-title"
             as="h1"
@@ -128,12 +128,12 @@ export default function Studio() {
             </div>
           </div>
 
-          <ol className="mt-20 grid gap-px bg-rule md:grid-cols-5" data-reveal="stagger">
+          <ol className="mt-20 grid gap-[var(--hairline)] bg-rule md:grid-cols-5" data-reveal="stagger">
             {APPROACH.map((s) => (
-              <li key={s.n} className="flex flex-col gap-4 bg-paper py-6 md:min-h-[16rem] md:px-5 md:first:pl-0">
-                <span className="font-mono text-[2.5rem] font-light leading-none tracking-[-0.06em] text-cobalt">{s.n}</span>
-                <span className="text-[1.25rem] font-medium tracking-[-0.03em]">{s.title}</span>
-                <span className="text-[0.9375rem] leading-relaxed text-muted">{s.text}</span>
+              <li key={s.n} className="flex flex-col gap-4 bg-paper py-6 md:min-h-64 md:px-5 md:first:pl-0">
+                <span className="font-mono text-stat font-light leading-none tracking-crushed text-cobalt">{s.n}</span>
+                <span className="text-title font-medium tracking-title">{s.title}</span>
+                <span className="text-small leading-relaxed text-muted">{s.text}</span>
               </li>
             ))}
           </ol>
@@ -150,7 +150,7 @@ export default function Studio() {
                 <h3 className="label mb-4 text-muted">{c.group}</h3>
                 <ul className="hairline divide-y divide-rule border-y">
                   {c.items.map((item) => (
-                    <li key={item} className="py-3 text-[0.9375rem]">
+                    <li key={item} className="py-3 text-small">
                       {item}
                     </li>
                   ))}

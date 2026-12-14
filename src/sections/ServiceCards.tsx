@@ -13,16 +13,16 @@ import { LoopVideo, type LoopVideoHandle } from '../components/LoopVideo';
  * arrangement so the set reads as an editorial spread rather than a row of identical boxes.
  */
 const LAYOUT: Record<string, { cell: string; media: string; body: string; dir?: 'row' }> = {
-  'ui-ux-design': { cell: 'md:col-[1/8] md:row-[1]', media: 'aspect-[16/10]', body: 'md:max-w-[34rem]' },
+  'ui-ux-design': { cell: 'md:col-[1/8] md:row-[1]', media: 'aspect-[16/10]', body: 'md:max-w-136' },
   'custom-website': { cell: 'md:col-[9/13] md:row-[1/3] md:mt-32', media: 'aspect-[4/5]', body: '' },
   'landing-page': { cell: 'md:col-[2/6] md:row-[2] md:mt-20', media: 'aspect-square', body: '' },
   'business-website': {
     cell: 'md:col-[1/13] md:row-[3] md:mt-28',
     media: 'aspect-[16/9]',
-    body: 'md:max-w-[24rem]',
+    body: 'md:max-w-96',
     dir: 'row',
   },
-  'campaign-pages': { cell: 'md:col-[4/13] md:row-[4] md:mt-28', media: 'aspect-[16/9] md:aspect-[21/9]', body: 'md:max-w-[36rem]' },
+  'campaign-pages': { cell: 'md:col-[4/13] md:row-[4] md:mt-28', media: 'aspect-[16/9] md:aspect-[21/9]', body: 'md:max-w-144' },
 };
 
 function ServiceCard({ service, index }: { service: Service; index: number }) {
@@ -78,7 +78,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
           <span className="label mt-5 inline-flex items-center gap-2 text-bone">
             <span
               aria-hidden="true"
-              className="h-px w-4 bg-bone transition-[width,background-color] duration-500 ease-out-expo group-hover/card:w-10 group-hover/card:bg-cobalt-soft"
+              className="h-[var(--hairline)] w-4 bg-bone transition-[width,background-color] duration-500 ease-out-expo group-hover/card:w-10 group-hover/card:bg-cobalt-soft"
             />
             Explore service
           </span>

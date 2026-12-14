@@ -57,7 +57,7 @@ function enquiryText(f: Fields) {
 }
 
 const inputCls =
-  'peer w-full border-0 border-b border-ink/30 bg-transparent px-0 pb-3 pt-2 text-[1.0625rem] tracking-[-0.01em] text-ink placeholder:text-muted/70 transition-colors focus:border-cobalt focus:outline-none focus:ring-0 aria-[invalid=true]:border-[#B3261E]';
+  'peer w-full border-0 border-b border-ink/30 bg-transparent px-0 pb-3 pt-2 text-body-lg tracking-text text-ink placeholder:text-muted/70 transition-colors focus:border-cobalt focus:outline-none focus:ring-0 aria-[invalid=true]:border-error';
 
 function Field({
   id,
@@ -85,12 +85,12 @@ function Field({
       </label>
       {children}
       {hint && !error && (
-        <p id={`${id}-hint`} className="mt-2 text-[0.8125rem] text-muted">
+        <p id={`${id}-hint`} className="mt-2 text-caption text-muted">
           {hint}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="mt-2 flex items-center gap-1.5 text-[0.8125rem] text-[#B3261E]">
+        <p id={`${id}-error`} className="mt-2 flex items-center gap-1.5 text-caption text-error">
           <AlertCircle aria-hidden="true" className="size-3.5 shrink-0" strokeWidth={2} />
           {error}
         </p>
@@ -197,7 +197,7 @@ export default function Contact() {
 
   return (
     <div ref={root} data-nav="dark" className="bg-paper text-ink">
-      <section aria-labelledby="contact-title" className="wrap pb-24 pt-[calc(var(--nav-h)+4rem)] md:pb-36 md:pt-[calc(var(--nav-h)+7rem)]">
+      <section aria-labelledby="contact-title" className="wrap pb-24 pt-[calc(var(--nav-h)+var(--spacing)*16)] md:pb-36 md:pt-[calc(var(--nav-h)+var(--spacing)*28)]">
         <SplitLines
           id="contact-title"
           as="h1"
@@ -238,7 +238,7 @@ export default function Contact() {
                 </li>
               </ul>
             </div>
-            <p className="text-[0.9375rem] text-muted">
+            <p className="text-small text-muted">
               We read every enquiry ourselves and reply with questions or a rough plan, never an automated sales
               sequence.
             </p>
@@ -309,14 +309,14 @@ export default function Contact() {
                           onBlur={blur('projectType')}
                           className="peer absolute inset-0 cursor-pointer opacity-0"
                         />
-                        <span className="label inline-flex h-10 items-center border border-ink/25 px-3 transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-bone peer-hover:border-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cobalt">
+                        <span className="label inline-flex h-10 items-center border border-ink/25 px-3 transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-bone peer-hover:border-ink peer-focus-visible:outline-[length:var(--focus-w)] peer-focus-visible:outline-offset-[var(--focus-w)] peer-focus-visible:outline-cobalt">
                           {t}
                         </span>
                       </label>
                     ))}
                   </div>
                   {touched.projectType && errors.projectType && (
-                    <p id={`${id('projectType')}-error`} className="mt-2 flex items-center gap-1.5 text-[0.8125rem] text-[#B3261E]">
+                    <p id={`${id('projectType')}-error`} className="mt-2 flex items-center gap-1.5 text-caption text-error">
                       <AlertCircle aria-hidden="true" className="size-3.5" strokeWidth={2} />
                       {errors.projectType}
                     </p>
@@ -324,7 +324,7 @@ export default function Contact() {
                 </fieldset>
 
                 <Field id={id('budget')} label="Estimated budget">
-                  <select id={id('budget')} name="budget" value={fields.budget} onChange={set('budget')} className={`${inputCls} cursor-pointer appearance-none bg-[length:14px] bg-[right_center] bg-no-repeat`} style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")" }}>
+                  <select id={id('budget')} name="budget" value={fields.budget} onChange={set('budget')} className={`${inputCls} cursor-pointer appearance-none bg-[length:var(--select-arrow)] bg-[right_center] bg-no-repeat`} style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")" }}>
                     <option value="">Choose a range</option>
                     {BUDGETS.map((b) => (
                       <option key={b} value={b}>
@@ -357,22 +357,22 @@ export default function Contact() {
                       viaWhatsApp ? 'Send via WhatsApp' : 'Send Project Enquiry'
                     )}
                   </CTAButton>
-                  <p id={id('form-note')} className="text-[0.8125rem] text-muted">
+                  <p id={id('form-note')} className="text-caption text-muted">
                     {viaWhatsApp
                       ? 'This opens WhatsApp with your enquiry filled in; nothing is sent until you press send there. '
                       : 'Fields marked * are required. '}
                     Your details are only used to reply to this enquiry. See the{' '}
-                    <Link to="/privacy" className="underline underline-offset-4 hover:text-cobalt">
+                    <Link to="/privacy" className="underline underline-offset-[var(--underline-offset)] hover:text-cobalt">
                       privacy notice
                     </Link>
                     .
                   </p>
 
                   {status === 'error' && (
-                    <div role="alert" className="w-full border border-[#B3261E] p-4 text-[0.9375rem]">
-                      <p className="font-medium text-[#B3261E]">Your enquiry wasn't sent.</p>
+                    <div role="alert" className="w-full border border-error p-4 text-small">
+                      <p className="font-medium text-error">Your enquiry wasn't sent.</p>
                       <p className="mt-1 text-muted">{serverMessage} Please try again, or send it on WhatsApp instead.</p>
-                      <a href={whatsappLink(enquiryText(fields))} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block underline underline-offset-4 hover:text-cobalt">
+                      <a href={whatsappLink(enquiryText(fields))} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block underline underline-offset-[var(--underline-offset)] hover:text-cobalt">
                         Send on WhatsApp ↗
                       </a>
                     </div>

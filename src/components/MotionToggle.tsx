@@ -16,7 +16,7 @@ export function MotionToggle({ className = '' }: { className?: string }) {
     >
       <span aria-hidden="true" className={`size-1.5 ${reduced ? 'bg-current opacity-50' : 'bg-cobalt-soft'}`} />
       <span>{state}</span>
-      <span aria-hidden="true" className="underline decoration-from-font underline-offset-4 group-hover/mt:no-underline">
+      <span aria-hidden="true" className="underline decoration-from-font underline-offset-[var(--underline-offset)] group-hover/mt:no-underline">
         {reduced ? 'Turn on' : 'Turn off'}
       </span>
     </button>

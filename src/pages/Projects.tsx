@@ -17,7 +17,7 @@ const SHAPES = [
   { cell: 'md:col-span-7', media: 'aspect-[16/10]' },
   { cell: 'md:col-span-5 md:mt-24', media: 'aspect-[4/5]' },
   { cell: 'md:col-span-5', media: 'aspect-square' },
-  { cell: 'md:col-span-7 md:mt-[-4rem]', media: 'aspect-[16/9]' },
+  { cell: 'md:col-span-7 md:-mt-16', media: 'aspect-[16/9]' },
 ];
 
 function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: (p: Project, el: HTMLElement | null) => void }) {
@@ -49,8 +49,8 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
             strokeWidth={1.5}
           />
         </div>
-        <p className="mt-3 max-w-[52ch] pl-[calc(2ch+1rem)] text-[0.9375rem] text-muted">{project.description}</p>
-        <ul className="mt-4 flex flex-wrap gap-2 pl-[calc(2ch+1rem)]" aria-label="Technologies">
+        <p className="mt-3 max-w-[52ch] pl-[calc(2ch+var(--spacing)*4)] text-small text-muted">{project.description}</p>
+        <ul className="mt-4 flex flex-wrap gap-2 pl-[calc(2ch+var(--spacing)*4)]" aria-label="Technologies">
           {project.technologies.map((t) => (
             <li key={t} className="label border border-rule px-2 py-1 text-ink/80">
               {t}
@@ -107,7 +107,7 @@ export default function Projects() {
   return (
     <div ref={root}>
       <section data-nav="dark" aria-labelledby="projects-title" className="paper-grain relative isolate bg-paper pb-24 text-ink md:pb-36">
-        <header className="wrap relative z-10 grid gap-8 pb-12 pt-[calc(var(--nav-h)+4rem)] md:grid-cols-12 md:pt-[calc(var(--nav-h)+7rem)]">
+        <header className="wrap relative z-10 grid gap-8 pb-12 pt-[calc(var(--nav-h)+var(--spacing)*16)] md:grid-cols-12 md:pt-[calc(var(--nav-h)+var(--spacing)*28)]">
           <SplitLines id="projects-title" as="h1" lines={['Project', 'archive']} className="display md:col-span-7" />
           <p className="max-w-[40ch] self-end text-muted md:col-span-4 md:col-start-9" data-reveal="rise">
             Every project ADIM Studio publishes lives here. Each one is live, so you can open it and try it for yourself.

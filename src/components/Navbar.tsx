@@ -107,7 +107,7 @@ export function Navbar() {
                   <TransitionLink
                     to={l.to}
                     aria-current={active ? 'page' : undefined}
-                    className="group/nav relative flex items-center gap-2 py-2 text-[0.9375rem] tracking-[-0.01em]"
+                    className="group/nav relative flex items-center gap-2 py-2 text-small tracking-text"
                     data-cursor="link"
                   >
                     <span data-nav-item className="flex items-center gap-2">
@@ -139,7 +139,7 @@ export function Navbar() {
             <span data-nav-item className="flex items-center">
               <TransitionLink
                 to="/contact"
-                className={`group/talk hidden h-10 items-center gap-2 border px-4 text-[0.9375rem] transition-colors duration-500 ease-out-expo md:inline-flex ${
+                className={`group/talk hidden h-10 items-center gap-2 border px-4 text-small transition-colors duration-500 ease-out-expo md:inline-flex ${
                   isLight
                     ? 'border-bone/40 hover:border-bone hover:bg-bone hover:text-ink'
                     : 'border-ink/30 hover:border-ink hover:bg-ink hover:text-bone'

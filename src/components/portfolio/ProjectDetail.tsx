@@ -186,7 +186,7 @@ export function ProjectDetail({ project, origin, originRotate = -4.5, onClose }:
               </Rise>
             )}
 
-            <div className="mt-10 grid gap-8 text-[0.9875rem]">
+            <div className="mt-10 grid gap-8 text-body">
               <Rise>
                 <h3 className="label mb-2 font-medium text-muted">Overview</h3>
                 <p className="max-w-[52ch] leading-relaxed">{p.overview}</p>
@@ -235,10 +235,10 @@ export function ProjectDetail({ project, origin, originRotate = -4.5, onClose }:
             </Rise>
           </div>
 
-          <div className="order-1 md:order-2 md:col-span-5 md:col-start-8">
+          <div className="order-1 flex justify-center md:order-2 md:col-span-5 md:col-start-8">
             <div
               data-media
-              className="mx-auto aspect-[474/900] h-[46svh] max-w-full md:h-[min(78vh,52rem)]"
+              className="aspect-[474/900] h-[46svh] max-w-full md:h-[min(78vh,calc(var(--spacing)*208))]"
               aria-hidden="true"
             >
               {p.preview ? (

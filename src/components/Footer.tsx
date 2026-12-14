@@ -84,7 +84,7 @@ export function Footer() {
       </div>
 
       <div className="wrap">
-        <div className="hairline flex flex-wrap items-center justify-between gap-4 border-t py-6 text-[0.8125rem] text-ash">
+        <div className="hairline flex flex-wrap items-center justify-between gap-4 border-t py-6 text-caption text-ash">
           <span>
             © {year} {site.legalName}. All rights reserved.
           </span>

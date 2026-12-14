@@ -6,9 +6,9 @@ import { useMagnetic } from '../hooks/useMagnetic';
 type Variant = 'solid-light' | 'solid-dark' | 'cobalt' | 'outline-light' | 'outline-dark';
 
 const VARIANTS: Record<Variant, string> = {
-  'solid-light': 'bg-bone text-ink [--fill:var(--color-cobalt)] [--fill-text:#fff]',
-  'solid-dark': 'bg-ink text-bone [--fill:var(--color-cobalt)] [--fill-text:#fff]',
-  cobalt: 'bg-cobalt text-white [--fill:var(--color-ink)] [--fill-text:#fff]',
+  'solid-light': 'bg-bone text-ink [--fill:var(--color-cobalt)] [--fill-text:var(--color-white)]',
+  'solid-dark': 'bg-ink text-bone [--fill:var(--color-cobalt)] [--fill-text:var(--color-white)]',
+  cobalt: 'bg-cobalt text-white [--fill:var(--color-ink)] [--fill-text:var(--color-white)]',
   'outline-light': 'border border-bone/40 text-bone [--fill:var(--color-bone)] [--fill-text:var(--color-ink)]',
   'outline-dark': 'border border-ink/30 text-ink [--fill:var(--color-ink)] [--fill-text:var(--color-bone)]',
 };
@@ -49,10 +49,10 @@ export function CTAButton({
 
   const Icon = icon === 'up-right' ? ArrowUpRight : ArrowRight;
   const cls = [
-    'group/btn relative isolate inline-flex items-center gap-3 overflow-hidden whitespace-nowrap font-medium tracking-[-0.01em]',
+    'group/btn relative isolate inline-flex items-center gap-3 overflow-hidden whitespace-nowrap font-medium tracking-text',
     'transition-[color] duration-500 ease-out-expo hover:text-[var(--fill-text)] focus-visible:text-[var(--fill-text)]',
     'disabled:pointer-events-none disabled:opacity-50',
-    size === 'lg' ? 'h-14 px-7 text-[1.0625rem]' : 'h-12 px-5 text-[0.9375rem]',
+    size === 'lg' ? 'h-14 px-7 text-body-lg' : 'h-12 px-5 text-small',
     VARIANTS[variant],
     className,
   ].join(' ');

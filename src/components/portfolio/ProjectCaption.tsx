@@ -61,25 +61,25 @@ export function ProjectCaption({ project, dir, index, total }: { project: Projec
   }, [project, dir, index]);
 
   return (
-    <div aria-live="polite" className="grid w-full gap-3 text-center">
+    <div aria-live="polite" className="grid w-full justify-items-center gap-3 text-center">
       <span className="sr-only">
         Project {index + 1} of {total}: {project.title}, {project.category}.
         {project.status === 'placeholder' ? ' Placeholder, open for a future project.' : ''}
       </span>
-      <div aria-hidden="true" className="flex items-center justify-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-muted">
+      <div aria-hidden="true" className="flex items-center justify-center gap-2 font-mono text-micro uppercase tracking-caps text-muted">
         <span ref={count} className="relative block overflow-hidden" />
         <span>/ {String(total).padStart(2, '0')}</span>
       </div>
       <span
         ref={title}
         aria-hidden="true"
-        className="relative mx-auto block w-full max-w-[48rem] [text-wrap:balance] overflow-hidden text-[clamp(1.75rem,1.2rem+2vw,2.75rem)] font-medium leading-[1.05] tracking-[-0.045em]"
+        className="relative block w-full max-w-192 [text-wrap:balance] overflow-hidden text-caption-title font-medium leading-[1.05] tracking-heading-lg"
       />
-      <span ref={meta} aria-hidden="true" className="label relative mx-auto block w-full max-w-[48rem] [text-wrap:balance] overflow-hidden text-cobalt" />
+      <span ref={meta} aria-hidden="true" className="label relative block w-full max-w-192 [text-wrap:balance] overflow-hidden text-cobalt" />
       <span
         ref={desc}
         aria-hidden="true"
-        className="relative mx-auto block min-h-[3.1em] w-full max-w-[34rem] overflow-hidden text-[0.9375rem] leading-[1.55] text-muted"
+        className="relative block min-h-[3.1em] w-full max-w-136 overflow-hidden text-small leading-[1.55] text-muted"
       />
     </div>
   );

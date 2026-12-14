@@ -25,8 +25,8 @@ function ServiceBlock({ service }: { service: Service }) {
       <div className="grid gap-10 md:grid-cols-12 md:gap-x-[var(--margin)]">
         {/* Left: sticky identity column */}
         <header className="md:col-span-4">
-          <div className="md:sticky md:top-[calc(var(--nav-h)+2rem)]">
-            <p className="font-mono text-[clamp(4rem,2rem+6vw,8rem)] font-light leading-none tracking-[-0.06em] text-cobalt" data-reveal="rise">
+          <div className="md:sticky md:top-[calc(var(--nav-h)+var(--spacing)*8)]">
+            <p className="font-mono text-index font-light leading-none tracking-crushed text-cobalt" data-reveal="rise">
               {service.number}
             </p>
             <SplitLines
@@ -88,12 +88,12 @@ function ServiceBlock({ service }: { service: Service }) {
             <h3 className="label mb-5 text-muted" data-reveal="rise">
               How it runs
             </h3>
-            <ol className="grid gap-px bg-rule sm:grid-cols-2 lg:grid-cols-4" data-reveal="stagger">
+            <ol className="grid gap-[var(--hairline)] bg-rule sm:grid-cols-2 lg:grid-cols-4" data-reveal="stagger">
               {service.process.map((step, i) => (
-                <li key={step.title} className="flex flex-col gap-3 bg-paper p-5 sm:min-h-[12rem]">
+                <li key={step.title} className="flex flex-col gap-3 bg-paper p-5 sm:min-h-48">
                   <span className="label text-cobalt">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="text-[1.125rem] font-medium tracking-[-0.02em]">{step.title}</span>
-                  <span className="text-[0.9375rem] leading-relaxed text-muted">{step.text}</span>
+                  <span className="text-lead font-medium tracking-snug">{step.title}</span>
+                  <span className="text-small leading-relaxed text-muted">{step.text}</span>
                 </li>
               ))}
             </ol>
@@ -122,7 +122,7 @@ function ServiceBlock({ service }: { service: Service }) {
                       <div className="aspect-[16/10] overflow-hidden">
                         <ProjectThumb project={p} />
                       </div>
-                      <p className="mt-3 font-medium tracking-[-0.02em]">{p.title}</p>
+                      <p className="mt-3 font-medium tracking-snug">{p.title}</p>
                       <p className="label mt-1 text-muted">{p.status === 'placeholder' ? 'Placeholder · open slot' : p.year}</p>
                     </TransitionLink>
                   </li>
@@ -145,7 +145,7 @@ export default function Services() {
   return (
     <div ref={root}>
       <div data-nav="dark" className="bg-paper text-ink">
-        <header className="wrap grid gap-10 pb-16 pt-[calc(var(--nav-h)+4rem)] md:grid-cols-12 md:pb-24 md:pt-[calc(var(--nav-h)+7rem)]">
+        <header className="wrap grid gap-10 pb-16 pt-[calc(var(--nav-h)+var(--spacing)*16)] md:grid-cols-12 md:pb-24 md:pt-[calc(var(--nav-h)+var(--spacing)*28)]">
           <SplitLines
             as="h1"
             lines={['Five services,', 'one way of', 'working.']}

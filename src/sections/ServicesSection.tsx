@@ -28,7 +28,7 @@ function ServicesIntroSimple() {
         <SplitLines
           id="services-title"
           lines={['Design with intent.', 'Built to perform.']}
-          className="text-[clamp(2.5rem,11vw,5rem)] font-medium uppercase leading-[0.92] tracking-[-0.055em] text-bone"
+          className="text-section font-medium uppercase leading-[0.92] tracking-display text-bone"
           lineClassName="last:text-right"
         />
         <p className="label mt-6 max-w-[24ch] text-ash">Thoughtful design. Custom development. Digital experiences.</p>
@@ -40,7 +40,7 @@ function ServicesIntroSimple() {
         {ribbonOrder.slice(2, 8).map((id, i) => (
           <li
             key={`${id}-${i}`}
-            className="relative aspect-video w-[72vw] max-w-[26rem] shrink-0 snap-center overflow-hidden bg-night-2 [transform:perspective(900px)_rotateY(var(--ry))]"
+            className="relative aspect-video w-[72vw] max-w-104 shrink-0 snap-center overflow-hidden bg-night-2 [transform:perspective(var(--perspective-card))_rotateY(var(--ry))]"
             style={{ ['--ry' as string]: `${(i - 2) * -2}deg` }}
           >
             <LoopVideo src={loops[id]} className="absolute inset-0 h-full w-full object-cover" />

@@ -73,11 +73,11 @@ export function ServicesRibbonLite() {
   });
 
   return (
-    <div ref={root} className="relative flex h-svh flex-col overflow-hidden bg-night pt-[calc(var(--nav-h)+1.5rem)]">
+    <div ref={root} className="relative flex h-svh flex-col overflow-hidden bg-night pt-[calc(var(--nav-h)+var(--spacing)*6)]">
       <div className="wrap">
         <h2
           id="services-title"
-          className="text-[clamp(2.5rem,11vw,5rem)] font-medium uppercase leading-[0.92] tracking-[-0.055em] text-bone"
+          className="text-section font-medium uppercase leading-[0.92] tracking-display text-bone"
         >
           <span data-rl="l1" className="block will-change-transform">
             Design with intent.
@@ -91,7 +91,7 @@ export function ServicesRibbonLite() {
         </p>
       </div>
 
-      <ul aria-label="Services" className="relative flex-1 [perspective:900px]">
+      <ul aria-label="Services" className="relative flex-1 [perspective:var(--perspective-card)]">
         {CARDS.map((c) => (
           <li
             key={c.num}
@@ -104,7 +104,7 @@ export function ServicesRibbonLite() {
               </span>
               <span data-rl="label" className="mt-3 flex items-baseline gap-3 border-t border-rule-night pt-3 text-bone">
                 <span className="label text-ash">{c.num}</span>
-                <span className="text-[0.9375rem]">{c.title}</span>
+                <span className="text-small">{c.title}</span>
               </span>
             </TransitionLink>
           </li>
@@ -113,7 +113,7 @@ export function ServicesRibbonLite() {
 
       <div className="wrap flex items-center justify-between gap-6 pb-6 text-ash">
         <span className="label">Services · 01—05</span>
-        <span aria-hidden="true" className="relative h-px max-w-[10rem] flex-1 bg-rule-night">
+        <span aria-hidden="true" className="relative h-[var(--hairline)] max-w-40 flex-1 bg-rule-night">
           <span data-rl="bar" className="absolute inset-0 origin-left scale-x-0 bg-bone" />
         </span>
       </div>

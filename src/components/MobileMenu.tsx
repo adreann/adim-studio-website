@@ -105,7 +105,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                   className="flex items-baseline justify-between py-4"
                 >
                   <span className="line-mask">
-                    <span className="line-inner text-[clamp(2.5rem,12vw,4rem)] font-medium leading-none tracking-[-0.05em]">
+                    <span className="line-inner text-section-sm font-medium leading-none tracking-heading-xl">
                       {l.label}
                     </span>
                   </span>
@@ -120,7 +120,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           })}
         </ul>
       </nav>
-      <div data-menu-foot className="wrap flex flex-col gap-1 pb-8 text-[0.9375rem] text-ash">
+      <div data-menu-foot className="wrap flex flex-col gap-1 pb-8 text-small text-ash">
         <a href={whatsappLink(`Hi ${site.name}, I'd like to talk about a website.`)} target="_blank" rel="noopener noreferrer" className="text-bone">
           WhatsApp {site.whatsappDisplay}
         </a>

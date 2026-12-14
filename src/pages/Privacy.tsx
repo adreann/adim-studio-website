@@ -10,7 +10,7 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="hairline grid gap-4 border-t pt-8 md:grid-cols-12" data-reveal="rise">
       <h2 className="label text-muted md:col-span-4">{title}</h2>
-      <div className="flex flex-col gap-4 text-[1.0625rem] leading-relaxed md:col-span-8">{children}</div>
+      <div className="flex flex-col gap-4 text-body-lg leading-relaxed md:col-span-8">{children}</div>
     </section>
   );
 }
@@ -26,13 +26,13 @@ export default function Privacy() {
 
   const contact = (
     <>
-      <a href={whatsappLink(`Hi ${site.name}, I have a question about my personal data.`)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-cobalt">
+      <a href={whatsappLink(`Hi ${site.name}, I have a question about my personal data.`)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-[var(--underline-offset)] hover:text-cobalt">
         WhatsApp ({site.whatsappDisplay})
       </a>
       {hasEmail && (
         <>
           {' '}or email{' '}
-          <a href={`mailto:${site.email}`} className="underline underline-offset-4 hover:text-cobalt">
+          <a href={`mailto:${site.email}`} className="underline underline-offset-[var(--underline-offset)] hover:text-cobalt">
             {site.email}
           </a>
         </>
@@ -42,13 +42,13 @@ export default function Privacy() {
 
   return (
     <div ref={root} data-nav="dark" className="bg-paper text-ink">
-      <section aria-labelledby="privacy-title" className="wrap pb-24 pt-[calc(var(--nav-h)+4rem)] md:pb-36 md:pt-[calc(var(--nav-h)+7rem)]">
+      <section aria-labelledby="privacy-title" className="wrap pb-24 pt-[calc(var(--nav-h)+var(--spacing)*16)] md:pb-36 md:pt-[calc(var(--nav-h)+var(--spacing)*28)]">
         <SplitLines id="privacy-title" as="h1" lines={['Privacy', 'notice']} className="display" />
         <p className="label mt-8 text-muted" data-reveal="rise">
           Last updated {UPDATED}
         </p>
 
-        <div className="mt-16 flex max-w-[72rem] flex-col gap-12">
+        <div className="mt-16 flex max-w-288 flex-col gap-12">
           <Block title="Who we are">
             <p>
               {site.name} is an independent web design and development studio based in {site.location}. This notice

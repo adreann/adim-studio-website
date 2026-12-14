@@ -81,16 +81,16 @@ export function TapeCover({ project, className = '' }: { project: Project; class
       className={`flex h-full w-full flex-col justify-between p-[7%] ${className}`}
       style={{ background: t.bg, color: t.fg, containerType: 'inline-size' }}
     >
-      <div className="flex items-center justify-between font-mono text-[5.2cqw] uppercase tracking-[0.08em]">
+      <div className="flex items-center justify-between font-mono text-[5.2cqw] uppercase tracking-caps">
         <span>ADIM Studio</span>
         <span>{categoryCode(project.category)}</span>
       </div>
       <div>
         <Motif motif={project.art.motif} className="mb-[8%] w-[62%]" />
-        <p className="text-[13.5cqw] font-medium leading-[0.92] tracking-[-0.05em]">{project.title}</p>
+        <p className="text-[13.5cqw] font-medium leading-[0.92] tracking-heading-xl">{project.title}</p>
       </div>
       <div
-        className="flex items-end justify-between border-t pt-[5%] font-mono text-[4.6cqw] uppercase tracking-[0.08em]"
+        className="flex items-end justify-between border-t pt-[5%] font-mono text-[4.6cqw] uppercase tracking-caps"
         style={{ borderColor: t.line }}
       >
         <span>{project.category}</span>
@@ -113,12 +113,12 @@ export function TapeSpine({ project }: { project: Project }) {
     >
       <Motif motif={project.art.motif} className="w-[56%]" />
       <span
-        className="max-h-[60%] overflow-hidden text-ellipsis whitespace-nowrap text-[27cqw] font-medium leading-none tracking-[-0.02em] [writing-mode:vertical-rl]"
+        className="max-h-[60%] overflow-hidden text-ellipsis whitespace-nowrap text-[27cqw] font-medium leading-none tracking-snug [writing-mode:vertical-rl]"
         style={{ transform: 'rotate(180deg)' }}
       >
         {project.title}
       </span>
-      <span className="flex flex-col items-center gap-[10cqw] font-mono text-[22cqw] uppercase tracking-[0.06em]">
+      <span className="flex flex-col items-center gap-[10cqw] font-mono text-[22cqw] uppercase tracking-caps-sm">
         <span>{categoryCode(project.category)}</span>
         <span className="block size-[22cqw]" style={{ background: t.accent }} />
       </span>
@@ -139,14 +139,14 @@ export function ProjectThumb({ project, className = '' }: { project: Project; cl
     >
       <Motif motif={project.art.motif} className="h-[62%] w-auto transition-transform duration-[1.2s] ease-out-expo group-hover/proj:scale-[1.06]" />
       <span
-        className="absolute left-[4%] top-[5%] font-mono text-[max(0.625rem,1.6cqw)] uppercase tracking-[0.08em]"
+        className="absolute left-[4%] top-[5%] font-mono text-tape-lg uppercase tracking-caps"
         style={{ color: t.fg }}
       >
         ADIM Studio / {categoryCode(project.category)}
       </span>
       {project.status === 'placeholder' && (
         <span
-          className="absolute bottom-[5%] right-[4%] border px-2 py-1 font-mono text-[max(0.625rem,1.4cqw)] uppercase tracking-[0.08em]"
+          className="absolute bottom-[5%] right-[4%] border px-2 py-1 font-mono text-tape uppercase tracking-caps"
           style={{ color: t.fg, borderColor: t.fg }}
         >
           Open slot

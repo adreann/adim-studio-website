@@ -126,7 +126,7 @@ export function HeroSection() {
       ref={root}
       data-nav="light"
       aria-labelledby="hero-title"
-      className="on-night relative isolate flex h-svh min-h-[34rem] flex-col overflow-hidden bg-[#03141b] text-bone"
+      className="on-night relative isolate flex h-svh min-h-136 flex-col overflow-hidden bg-[#03141b] text-bone"
     >
       {/* Media layer. The poster (and the fallback image) keep the scene if video cannot play. */}
       <div data-hero="media" aria-hidden="true" className="absolute inset-0 -z-20 origin-[50%_35%] will-change-transform">
@@ -158,7 +158,7 @@ export function HeroSection() {
 
       <div
         data-hero="content"
-        className="wrap flex flex-1 flex-col justify-end pb-[clamp(5.5rem,11vh,8.5rem)] pt-[calc(var(--nav-h)+3rem)]"
+        className="wrap flex flex-1 flex-col justify-end pb-[clamp(calc(var(--spacing)*22),11vh,calc(var(--spacing)*34))] pt-[calc(var(--nav-h)+var(--spacing)*12)]"
       >
         <p data-hero="label-out" className="line-mask mb-6 md:mb-8">
           <span data-hero="label" className="line-inner label flex items-center gap-3 text-bone/80">
@@ -216,7 +216,7 @@ export function HeroSection() {
             )}
             <span className="label hidden items-center gap-3 sm:flex">
               Scroll
-              <span aria-hidden="true" className="relative block h-6 w-px overflow-hidden bg-bone/20">
+              <span aria-hidden="true" className="relative block h-6 w-[var(--hairline)] overflow-hidden bg-bone/20">
                 <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_2.2s_cubic-bezier(0.76,0,0.18,1)_infinite] bg-bone" />
               </span>
             </span>

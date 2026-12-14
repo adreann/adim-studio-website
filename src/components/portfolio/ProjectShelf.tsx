@@ -174,7 +174,7 @@ export function ProjectShelf({ projects, start = 0, onOpen, intro }: Props) {
         onPointerMove={onPointerMove}
         onPointerLeave={() => engine.current?.pointerOut()}
         data-cursor="drag"
-        className="shelf-area relative select-none outline-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-cobalt"
+        className="shelf-area relative select-none outline-none focus-visible:outline-[length:var(--focus-w)] focus-visible:outline-offset-[calc(var(--focus-w)*-1)] focus-visible:outline-cobalt"
       >
         <div ref={probe} aria-hidden="true" className="pointer-events-none absolute h-[var(--H)] w-0 opacity-0" />
         <div ref={stage} className="shelf-stage-wrap">

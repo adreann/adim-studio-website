@@ -147,7 +147,7 @@ export function ServicesRibbon({ onFail }: { onFail: () => void }) {
 
       <h2
         id="services-title"
-        className="pointer-events-none absolute inset-0 flex flex-col justify-center px-[var(--margin)] text-[clamp(3rem,1rem+6.2vw,8rem)] font-medium uppercase leading-[0.9] tracking-[-0.055em] text-bone"
+        className="pointer-events-none absolute inset-0 flex flex-col justify-center px-[var(--margin)] text-ribbon font-medium uppercase leading-[0.9] tracking-display text-bone"
       >
         <span data-rb="in1" className="block will-change-transform">
           <span data-rb="l1" className="block will-change-transform md:pl-[6vw]">
@@ -163,7 +163,7 @@ export function ServicesRibbon({ onFail }: { onFail: () => void }) {
 
       <p
         data-rb="cap"
-        className="label pointer-events-none absolute left-[calc(var(--margin)+6vw)] top-[calc(50%+clamp(3rem,1rem+6.2vw,8rem)*1.15)] w-[24ch] leading-relaxed text-ash"
+        className="label pointer-events-none absolute left-[calc(var(--margin)+6vw)] top-[calc(50%+var(--text-ribbon)*1.15)] w-[24ch] leading-relaxed text-ash"
       >
         Thoughtful design. Custom development. Digital experiences.
       </p>
@@ -182,7 +182,7 @@ export function ServicesRibbon({ onFail }: { onFail: () => void }) {
             >
               <span className="flex items-baseline gap-3">
                 <span className="label text-ash">{item.num}</span>
-                <span className="text-[0.9375rem] tracking-[-0.01em]">{item.title}</span>
+                <span className="text-small tracking-text">{item.title}</span>
               </span>
               <ArrowUpRight
                 aria-hidden="true"
@@ -199,7 +199,7 @@ export function ServicesRibbon({ onFail }: { onFail: () => void }) {
         <span data-rb="count" className="label hidden text-bone/70 md:inline">
           Pick a service or keep scrolling
         </span>
-        <span aria-hidden="true" className="relative h-px max-w-[18rem] flex-1 bg-rule-night">
+        <span aria-hidden="true" className="relative h-[var(--hairline)] max-w-72 flex-1 bg-rule-night">
           <span data-rb="bar" className="absolute inset-0 origin-left scale-x-0 bg-bone" />
         </span>
       </div>

@@ -1,6 +1,16 @@
 @import 'tailwindcss';
 
+/* These words appear in JS (onBlur, --shadow-*), not as classes; stop Tailwind generating px rules for them. */
+@source not inline('shadow blur');
+
+/* Every size is vw-based through --unit: one design pixel at the current width band (see the
+   :root bands below). Tailwind's spacing scale is rebased on it, so p-4, gap-6, max-w-40 and the
+   rest are vw too. Exceptions, on purpose: letter-spacing and type-relative offsets stay in em
+   (they follow a font size that is itself vw), reading measures stay in ch, and media-query
+   breakpoints stay in rem because CSS does not allow vw there. */
+
 @theme {
+  /* Colour */
   --color-paper: #edebe6;
   --color-sheet: #f4f2ed;
   --color-ink: #141414;
@@ -11,12 +21,54 @@
   --color-ash: #8e8b84;
   --color-cobalt: #1f3fb0;
   --color-cobalt-soft: #8fa4f2;
+  --color-error: #b3261e;
   --color-rule: rgb(20 20 20 / 0.14);
   --color-rule-night: rgb(242 240 234 / 0.14);
 
+  /* Fonts */
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
 
+  /* Spacing: Tailwind multiplies this, so p-4 = 16 units */
+  --spacing: calc(4 * var(--unit));
+
+  /* Type: fixed steps (text-micro, text-caption, ...) */
+  --text-micro: calc(11 * var(--unit));
+  --text-caption: calc(13 * var(--unit));
+  --text-small: calc(15 * var(--unit));
+  --text-body: calc(16 * var(--unit));
+  --text-body-lg: calc(17 * var(--unit));
+  --text-lead: calc(18 * var(--unit));
+  --text-title: calc(20 * var(--unit));
+  --text-stat: calc(40 * var(--unit));
+
+  /* Type: fluid steps */
+  --text-caption-title: clamp(calc(28 * var(--unit)), calc(19 * var(--unit)) + 2vw, calc(44 * var(--unit)));
+  --text-section-sm: clamp(calc(40 * var(--unit)), 12vw, calc(64 * var(--unit)));
+  --text-section: clamp(calc(40 * var(--unit)), 11vw, calc(80 * var(--unit)));
+  --text-ribbon: clamp(calc(48 * var(--unit)), calc(16 * var(--unit)) + 6.2vw, calc(128 * var(--unit)));
+  --text-index: clamp(calc(64 * var(--unit)), calc(32 * var(--unit)) + 6vw, calc(128 * var(--unit)));
+  --text-tape: max(calc(10 * var(--unit)), 1.4cqw);
+  --text-tape-lg: max(calc(10 * var(--unit)), 1.6cqw);
+
+  /* Tracking (em: scales with the vw font size) */
+  --tracking-crushed: -0.06em;
+  --tracking-display: -0.055em;
+  --tracking-heading-xl: -0.05em;
+  --tracking-heading-lg: -0.045em;
+  --tracking-heading: -0.04em;
+  --tracking-title: -0.03em;
+  --tracking-snug: -0.02em;
+  --tracking-text: -0.01em;
+  --tracking-caps-sm: 0.06em;
+  --tracking-caps: 0.08em;
+
+  /* Lines: default width for border, divide, outline and ring utilities */
+  --default-border-width: var(--hairline);
+  --default-outline-width: var(--focus-w);
+  --default-ring-width: var(--hairline);
+
+  /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quint: cubic-bezier(0.76, 0, 0.18, 1);
 
@@ -24,11 +76,123 @@
 }
 
 :root {
-  --margin: clamp(1.25rem, 3vw, 2.5rem);
-  --nav-h: 4.5rem;
-  --display: clamp(2.75rem, 1rem + 7vw, 8.5rem);
+  /* Sizing unit: one design pixel at a 1440px layout, re-based per band below */
+  --unit: calc(100vw / 1440);
+
+  /* Colour: fixed */
+  --white: #fff;
+  --black: #000;
+  --shadow-ink: rgb(20 16 10 / 0.55);
+
+  /* Type */
+  --display: clamp(calc(44 * var(--unit)), calc(16 * var(--unit)) + 7vw, calc(136 * var(--unit)));
+  --heading-xl: clamp(calc(40 * var(--unit)), calc(19 * var(--unit)) + 5vw, calc(96 * var(--unit)));
+  --heading-lg: clamp(calc(32 * var(--unit)), calc(19 * var(--unit)) + 3vw, calc(60 * var(--unit)));
+  --heading-md: clamp(calc(22 * var(--unit)), calc(18 * var(--unit)) + 0.9vw, calc(30 * var(--unit)));
+  --lede: clamp(calc(17 * var(--unit)), calc(15 * var(--unit)) + 0.45vw, calc(21 * var(--unit)));
+  --cursor-label: calc(9 * var(--unit));
+  --weight-heading: 500;
+
+  /* Layout */
+  --margin: clamp(calc(20 * var(--unit)), 3vw, calc(40 * var(--unit)));
+  --nav-h: calc(72 * var(--unit));
+  --hairline: var(--unit);
+  --focus-w: calc(2 * var(--unit));
+  --focus-offset: calc(3 * var(--unit));
+  --underline-offset: calc(4 * var(--unit));
+  --select-arrow: calc(14 * var(--unit));
+  --perspective-card: calc(900 * var(--unit));
+  --perspective-shelf: calc(2200 * var(--unit));
+  --cursor-size: calc(40 * var(--unit));
+  --cursor-dot: calc(4 * var(--unit));
+
+  /* Radius */
+  --radius-xs: calc(2 * var(--unit));
+  --radius-circle: 50%;
+
+  /* Shadows */
+  --shadow-cover: 0 calc(30 * var(--unit)) calc(60 * var(--unit)) calc(-28 * var(--unit)) var(--shadow-ink);
+
+  /* Motion */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 0.3s;
+  --dur: 0.4s;
+  --dur-slow: 0.5s;
+
   color-scheme: light;
+}
+
+/* Re-base --unit so one unit stays close to one real pixel at every width */
+@media (min-width: 1680px) {
+  :root {
+    --unit: calc(100vw / 1680);
+  }
+}
+
+@media (max-width: 1439px) {
+  :root {
+    --unit: calc(100vw / 1280);
+  }
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --unit: calc(100vw / 1080);
+  }
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --unit: calc(100vw / 940);
+  }
+}
+
+@media (max-width: 899px) {
+  :root {
+    --unit: calc(100vw / 800);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --unit: calc(100vw / 720);
+  }
+}
+
+@media (max-width: 679px) {
+  :root {
+    --unit: calc(100vw / 630);
+  }
+}
+
+@media (max-width: 599px) {
+  :root {
+    --unit: calc(100vw / 560);
+  }
+}
+
+@media (max-width: 539px) {
+  :root {
+    --unit: calc(100vw / 500);
+  }
+}
+
+@media (max-width: 479px) {
+  :root {
+    --unit: calc(100vw / 420);
+  }
+}
+
+@media (max-width: 399px) {
+  :root {
+    --unit: calc(100vw / 375);
+  }
+}
+
+@media (max-width: 339px) {
+  :root {
+    --unit: calc(100vw / 320);
+  }
 }
 
 @layer base {
@@ -52,7 +216,7 @@
 
   body {
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: var(--text-body);
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -62,24 +226,42 @@
 
   ::selection {
     background: var(--color-cobalt);
-    color: #fff;
+    color: var(--white);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cobalt);
-    outline-offset: 3px;
+    outline: var(--focus-w) solid var(--color-cobalt);
+    outline-offset: var(--focus-offset);
   }
 
   .on-night :focus-visible {
     outline-color: var(--color-cobalt-soft);
   }
 
-  h1,
-  h2,
-  h3,
+  h1 {
+    font-weight: var(--weight-heading);
+    letter-spacing: var(--tracking-heading);
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-weight: var(--weight-heading);
+    letter-spacing: var(--tracking-heading);
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-weight: var(--weight-heading);
+    letter-spacing: var(--tracking-heading);
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
   h4 {
-    font-weight: 500;
-    letter-spacing: -0.04em;
+    font-weight: var(--weight-heading);
+    letter-spacing: var(--tracking-heading);
     line-height: 0.95;
     text-wrap: balance;
   }
@@ -109,57 +291,56 @@
 }
 
 @layer components {
+  /* The width cap lives in --unit, so the wrap only needs its side padding. */
   .wrap {
     width: 100%;
-    max-width: 105rem;
-    margin-inline: auto;
     padding-inline: var(--margin);
   }
 
   .label {
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    font-size: var(--text-micro);
     line-height: 1.2;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-caps);
     text-transform: uppercase;
-    font-weight: 500;
+    font-weight: var(--weight-heading);
   }
 
   .display {
     font-size: var(--display);
-    font-weight: 500;
-    letter-spacing: -0.055em;
+    font-weight: var(--weight-heading);
+    letter-spacing: var(--tracking-display);
     line-height: 0.9;
   }
 
   .heading-xl {
-    font-size: clamp(2.5rem, 1.2rem + 5vw, 6rem);
-    font-weight: 500;
-    letter-spacing: -0.05em;
+    font-size: var(--heading-xl);
+    font-weight: var(--weight-heading);
+    letter-spacing: var(--tracking-heading-xl);
     line-height: 0.92;
   }
 
   .heading-lg {
-    font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem);
-    font-weight: 500;
-    letter-spacing: -0.045em;
+    font-size: var(--heading-lg);
+    font-weight: var(--weight-heading);
+    letter-spacing: var(--tracking-heading-lg);
     line-height: 0.96;
   }
 
   .heading-md {
-    font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
-    font-weight: 500;
-    letter-spacing: -0.03em;
+    font-size: var(--heading-md);
+    font-weight: var(--weight-heading);
+    letter-spacing: var(--tracking-title);
     line-height: 1.08;
   }
 
   .lede {
-    font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem);
+    font-size: var(--lede);
     line-height: 1.45;
-    letter-spacing: -0.01em;
+    letter-spacing: var(--tracking-text);
   }
 
-  /* A masked line: content slides up from inside it. */
+  /* A masked line: content slides up from inside it. The em pair gives descenders room. */
   .line-mask {
     display: block;
     overflow: hidden;
@@ -182,14 +363,14 @@
 
   .skip-link {
     position: fixed;
-    left: 1rem;
-    top: 1rem;
+    left: calc(16 * var(--unit));
+    top: calc(16 * var(--unit));
     z-index: 200;
-    padding: 0.75rem 1rem;
+    padding: calc(12 * var(--unit)) calc(16 * var(--unit));
     background: var(--color-cobalt);
-    color: #fff;
+    color: var(--white);
     transform: translateY(-200%);
-    transition: transform 0.3s var(--ease);
+    transition: transform var(--dur-fast) var(--ease);
   }
 
   .skip-link:focus-visible {
@@ -215,48 +396,48 @@ html.reduce-motion *::after {
   top: 0;
   z-index: 300;
   pointer-events: none;
-  transition: opacity 0.3s;
+  transition: opacity var(--dur-fast);
   mix-blend-mode: difference;
 }
 
 .custom-cursor__ring {
   position: absolute;
-  left: -1.25rem;
-  top: -1.25rem;
+  left: calc(var(--cursor-size) / -2);
+  top: calc(var(--cursor-size) / -2);
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid #fff;
-  border-radius: 50%;
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  border: var(--hairline) solid var(--white);
+  border-radius: var(--radius-circle);
   transition:
-    transform 0.5s var(--ease),
-    background-color 0.4s var(--ease),
-    border-color 0.4s var(--ease);
+    transform var(--dur-slow) var(--ease),
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
 }
 
 .custom-cursor__ring::after {
   content: '';
   position: absolute;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #fff;
-  transition: transform 0.4s var(--ease);
+  width: var(--cursor-dot);
+  height: var(--cursor-dot);
+  border-radius: var(--radius-circle);
+  background: var(--white);
+  transition: transform var(--dur) var(--ease);
 }
 
 .custom-cursor__label {
   position: relative;
   z-index: 1;
-  color: #fff;
-  font-size: 0.5625rem;
+  color: var(--white);
+  font-size: var(--cursor-label);
   transform: scale(0);
-  transition: transform 0.45s var(--ease);
+  transition: transform var(--dur) var(--ease);
 }
 
 .custom-cursor[data-state='link'] .custom-cursor__ring {
   transform: scale(0.45);
-  background: #fff;
+  background: var(--white);
 }
 
 .custom-cursor[data-state='hidden'] .custom-cursor__ring {
@@ -290,8 +471,14 @@ html.reduce-motion *::after {
 }
 
 @keyframes scrollcue {
-  0% { transform: translateY(-100%); }
-  60%, 100% { transform: translateY(200%); }
+  0% {
+    transform: translateY(-100%);
+  }
+
+  60%,
+  100% {
+    transform: translateY(200%);
+  }
 }
 
 /* ---------- Project shelf (CSS 3D) ---------- */
@@ -311,8 +498,8 @@ html.reduce-motion *::after {
 
 .shelf-stage-wrap {
   position: relative;
-  height: calc(var(--H) + 80px);
-  perspective: 2200px;
+  height: calc(var(--H) + 80 * var(--unit));
+  perspective: var(--perspective-shelf);
   perspective-origin: 50% 50%;
 }
 
@@ -331,7 +518,7 @@ html.reduce-motion *::after {
   height: var(--H);
   display: block;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   backface-visibility: hidden;
 }
 
@@ -345,13 +532,13 @@ html.reduce-motion *::after {
   left: calc(var(--d) / -2);
   width: var(--d);
   transform: rotateY(90deg) translateZ(calc(var(--ws) / 2));
-  box-shadow: 0 30px 60px -28px rgb(20 16 10 / 0.55);
+  box-shadow: var(--shadow-cover);
 }
 
 .shelf-shade {
   position: absolute;
   inset: 0;
-  background: #000;
+  background: var(--black);
   opacity: 0;
   pointer-events: none;
 }
