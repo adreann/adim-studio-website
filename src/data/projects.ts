@@ -48,6 +48,26 @@ const img = (file: string) => `${import.meta.env.BASE_URL}media/projects/${file}
 
 export const projects: Project[] = [
   {
+    id: 'onzcoffee',
+    title: 'OnzCoffee',
+    category: 'Landing Pages',
+    year: '2026',
+    description: 'A premium landing page for a small-batch coffee roaster, with a cinematic hero, an interactive drink slider and scroll-driven storytelling.',
+    overview:
+      'A concept landing page for a Kuala Lumpur coffee roaster, designed in Figma first and then built as a fast static site. It walks visitors from a cinematic first impression through signature drinks, the brand story, the menu and a visit-us close.',
+    approach:
+      'A full-bleed highland scene and a heavy condensed headline with a serif accent set the mood. A custom slider lets people drag, swipe or click through drinks without ever falling out of sync, and GSAP ScrollTrigger reveals each section line by line. With reduced motion on, the movement steps aside and only gentle fades remain.',
+    features: ['Cinematic hero with hover depth', 'Drag and swipe drink slider', 'Scroll-triggered text animations', 'Working menu filters', 'Mobile menu and responsive layout'],
+    technologies: ['Figma', 'HTML', 'CSS', 'JavaScript', 'GSAP', 'ScrollTrigger', 'SplitText'],
+    cover: img('onzcoffee-logo.jpg'),
+    preview: img('onzcoffee-screen.jpg'),
+    thumb: img('onzcoffee-wide.jpg'),
+    link: 'https://adreann.github.io/onzcoffee/',
+    status: 'live',
+    featured: true,
+    art: { motif: 'arc', tone: 'bone' },
+  },
+  {
     id: 'adrian-portfolio',
     title: 'Adrian Portfolio',
     category: 'Portfolio Sites',
