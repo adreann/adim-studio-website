@@ -112,7 +112,7 @@ export const services: Service[] = [
     category: 'Landing Pages',
     projectType: 'Landing Page',
     loop: 'landing',
-    note: 'Limited offer: from RM199 (usually RM399)',
+    note: 'Limited offer: ~RM399~ RM199',
   },
   {
     slug: 'business-website',

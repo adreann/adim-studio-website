@@ -1,3 +1,4 @@
+import { Strike } from '../components/Strike';
 import { prefersReducedMotion } from '../lib/gsap';
 import { useRef } from 'react';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
@@ -37,7 +38,7 @@ function ServiceBlock({ service }: { service: Service }) {
             />
             {service.note && (
               <p className="label mt-5 inline-block bg-ink px-2 py-1 text-bone" data-reveal="rise">
-                {service.note}
+                <Strike text={service.note} />
               </p>
             )}
             <div className="mt-8" data-reveal="rise">

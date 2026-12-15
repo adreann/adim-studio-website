@@ -1,3 +1,4 @@
+import { Strike } from '../components/Strike';
 import { useRef } from 'react';
 import { gsap } from '../lib/gsap';
 import { useGsapContext } from '../hooks/useGsapContext';
@@ -55,7 +56,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
           </span>
           <span className="label absolute left-5 top-5 text-bone/70">{service.number}</span>
           {service.note && (
-            <span className="label absolute right-5 top-5 bg-bone px-2 py-1 text-ink">{service.note}</span>
+            <span className="label absolute right-5 top-5 bg-bone px-2 py-1 text-ink"><Strike text={service.note} /></span>
           )}
         </div>
 

@@ -1,3 +1,4 @@
+import { Strike } from '../components/Strike';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Pause, Play } from 'lucide-react';
 import { heroVideo } from '../data/media';
@@ -7,7 +8,7 @@ import { useGsapContext } from '../hooks/useGsapContext';
 import { CTAButton } from '../components/CTAButton';
 import { MotionToggle } from '../components/MotionToggle';
 
-const HEADING = ['Get your business', 'online properly.', 'Limited offer: from RM199.'];
+const HEADING = ['Get your business', 'online properly.', 'Limited offer: ~RM399~ RM199.'];
 /** Where each headline line drifts as the hero is scrolled away (vw). Opposite directions. */
 const DRIFT = [-16, 12, -9];
 
@@ -174,7 +175,7 @@ export function HeroSection() {
                 data-hero="line"
                 className={`line-inner ${i === 1 ? 'md:pl-[1.1em]' : ''} ${i === 2 ? 'text-[0.62em] leading-[1.15] text-cobalt-soft' : ''}`}
               >
-                {line}
+                <Strike text={line} />
                 {i < HEADING.length - 1 ? ' ' : ''}
               </span>
             </span>
