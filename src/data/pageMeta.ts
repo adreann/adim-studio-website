@@ -12,7 +12,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   '/': {
     title: 'ADIM Studio — Custom websites for Malaysian businesses',
     description:
-      'Get your business online properly. ADIM Studio designs and builds custom websites, landing pages and interfaces for Malaysian small businesses, from RM399.',
+      'Get your business online properly. ADIM Studio designs and builds custom websites, landing pages and interfaces for Malaysian small businesses. Limited offer: landing pages from RM199.',
   },
   '/services': {
     title: 'Services — ADIM Studio',

@@ -7,7 +7,7 @@ import { useGsapContext } from '../hooks/useGsapContext';
 import { CTAButton } from '../components/CTAButton';
 import { MotionToggle } from '../components/MotionToggle';
 
-const HEADING = ['Get your business', 'online properly.', 'Custom websites from RM399.'];
+const HEADING = ['Get your business', 'online properly.', 'Limited offer: from RM199.'];
 /** Where each headline line drifts as the hero is scrolled away (vw). Opposite directions. */
 const DRIFT = [-16, 12, -9];
 
